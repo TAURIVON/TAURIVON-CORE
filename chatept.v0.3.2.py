@@ -104,6 +104,8 @@ def safe_calculate(expression):
             raise ValueError()
 
         result = calculate(tree)
+        if isinstance(result, complex):
+            return None
         if isinstance(result, float) and result.is_integer():
             result = int(result)
         return result
@@ -221,8 +223,7 @@ class ChatEPT:
         ):
             self.memory.last_topic = "creator"
             return (
-                "Звісно! Ти — Єгор Дерій, мій творець і розробник! "
-                "Пам'ятаю це назавжди. ♉"
+                "Перевірити це я не можу, але за моїми даними мене створив Єгор Дерій. ♉"
             )
 
         name_match = re.fullmatch(
@@ -312,7 +313,7 @@ class ChatEPT:
         if has_phrase(clean, ["дякую", "спасибі"]):
             return "Будь ласка! Завжди радий допомогти в TAURIVON."
 
-        if has_phrase(clean, ["час", "година", "котра година"]):
+        if has_phrase(clean, ["котра година", "котра зараз година", "який зараз час"]):
             return "Зараз " + dt.datetime.now().strftime("%H:%M:%S")
 
         if has_phrase(clean, ["дата", "число сьогодні", "яке сьогодні число"]):
@@ -320,7 +321,7 @@ class ChatEPT:
 
         math_text = re.sub(
             r"^(скільки буде|порахуй|обчисли)\s*", "", text
-        ).replace(",", ".")
+        ).replace(",", ".").rstrip(" ?!=.")
         is_date = re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{2,4}", math_text.strip())
         has_operator = re.search(r"[+\-*/%]", math_text)
 
