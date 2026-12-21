@@ -1,72 +1,104 @@
-TAURIVON
+TAURIVON-CORE
+
+THE CORE OF TAURIVON TECHNOLOGY
 
 TECHNOLOGY OF THE FUTURE
 
-Технологічна компанія майбутнього
-
-🌐 Official Website: https://taurivon.cloud-ip.cc/
-
 ⸻
 
-ABOUT US
+ABOUT THE PROJECT
 
-TAURIVON — технологічний проєкт, присвячений створенню програмного забезпечення, цифрових інструментів та інноваційних рішень.
+TAURIVON-CORE — основний репозиторій вихідного коду програмних продуктів екосистеми TAURIVON.
 
-Наша мета — розвивати власну технологічну екосистему та створювати корисні продукти.
+Тут розміщуються програмні розробки, оновлення, вихідний код та технічні матеріали.
 
-FOUNDER: Дерій Єгор
-
-OUR PROJECTS
+PROJECTS
 
 PROJECT	VERSION	DESCRIPTION
-TAURIVON Browser	v0.14.0	Власний браузер
+TAURIVON Browser	v0.14.0	Браузер із системою плагінів
 ChatEPT	v0.3.2	Експериментальний чат-бот
-Security Hub	v4.0	Інструмент системного аналізу
+Security Hub	v4.0	Навчальна утиліта для системного аналізу
 TAURIVON Calc	v0.1	Калькулятор
 TAURIVON Coder	v1.3	Інструмент для роботи з кодом
-TAURIVON Translator	v1.2.0	Перекладач
+TAURIVON Translator	v1.2.0	Інструмент перекладу
 
-TECHNOLOGIES
+SYSTEM REQUIREMENTS
 
-* Python
-* HTML5
-* CSS3
-* JavaScript
-* SQLite
-* PySide6
-* Qt
-
-PYTHON VERSION
+Python
 
 Python 3.14.5
 
-TAURIVON використовує Python 3.14.5 у середовищі розробки.
+Основне середовище розробки TAURIVON використовує Python 3.14.5.
 
-Download: https://www.python.org/downloads/release/python-3145/
+Download Python 3.14.5:
 
-Check version:
+https://www.python.org/downloads/release/python-3145/
+
+Check installed version:
 
 python --version
+
+Install packages:
+
+python -m pip install --upgrade pip
+
+Окремі проєкти можуть мати додаткові залежності, зазначені у власній документації або файлах requirements.txt.
+
+TECHNOLOGIES
+
+* Python 3.14.5
+* PySide6
+* Qt
+* SQLite
+* HTML
+* CSS
+* JavaScript
+* PyInstaller
+
+REPOSITORY STRUCTURE
+
+Репозиторій містить матеріали програмних проєктів TAURIVON:
+
+* SOURCE CODE — вихідний код.
+* DOCUMENTATION — документація.
+* RELEASES — випуски програм.
+* CONFIGURATION — конфігурації.
+* DEVELOPMENT — матеріали розробки.
+
+DOWNLOADS
+
+Офіційні релізи:
+
+https://github.com/TAURIVON/TAURIVON-CORE/releases
+
+SECURITY
+
+Рекомендації:
+
+* Завантажуйте програми з офіційних джерел.
+* Перевіряйте сторонні плагіни перед встановленням.
+* Не публікуйте паролі, токени та приватні ключі.
+* Використовуйте актуальні версії програм.
+
+LICENSE
+
+Основний код репозиторію поширюється за ліцензією GNU GENERAL PUBLIC LICENSE v3.0 (GPL-3.0), якщо для окремих компонентів не вказано інше.
 
 OFFICIAL LINKS
 
 * Website: https://taurivon.cloud-ip.cc/
 * GitHub: https://github.com/TAURIVON
 * YouTube: https://www.youtube.com/@TAURIVON
-* Core Repository: https://github.com/TAURIVON/TAURIVON-CORE
+* Main Repository: https://github.com/TAURIVON/TAURIVON
 
 CONTACT
 
 Email: taurivon@ukr.net
 
-LICENSE
-
-Ліцензія окремих програм і компонентів визначається відповідними файлами LICENSE у репозиторіях.
-
 ⸻
 
-TAURIVON TEAM
+TAURIVON CORE
 
-TECHNOLOGY OF THE FUTURE
+POWERING THE FUTURE
 
-© 2026 TAURIVON
+© 2026 TAURIVON TEAM
