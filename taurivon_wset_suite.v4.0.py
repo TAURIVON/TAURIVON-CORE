@@ -210,46 +210,6 @@ class SecurityHubMainApp:
         else:
             tk.Label(
                 header,
-                text=f"Користувач: {self.user_name} (Захищено Адміном)",
-                font=("Segoe UI", 9),
-                fg="#f85149",
-                bg="#0f111a",
-            ).pack(side="right")
-
-        content = tk.Frame(self.root, bg="#0f111a")
-        content.pack(fill="both", expand=True, padx=25, pady=(0, 25))
-
-        left = tk.Frame(content, bg="#0f111a")
-        left.pack(side="left", fill="y", padx=(0, 15))
-
-    def create_widgets(self):
-        header = tk.Frame(self.root, bg="#0f111a")
-        header.pack(fill="x", padx=25, pady=20)
-
-        tk.Label(
-            header,
-            text="TAURIVON SECURITY HUB v4.0",
-            font=("Consolas", 16, "bold"),
-            fg="#00e5ff",
-            bg="#0f111a",
-        ).pack(side="left")
-
-        if self.role == "admin":
-            tk.Button(
-                header,
-                text="⚙️ Адмін-панель & Блокування",
-                command=self.open_admin_panel,
-                bg="#21262d",
-                fg="#00e5ff",
-                relief="flat",
-                font=("Segoe UI", 9, "bold"),
-                padx=10,
-                pady=4,
-                cursor="hand2",
-            ).pack(side="right")
-        else:
-            tk.Label(
-                header,
                 text=f"Користувач: {self.user_name} (Контролюється Адміном)",
                 font=("Segoe UI", 9),
                 fg="#f85149",
@@ -277,9 +237,6 @@ class SecurityHubMainApp:
             ("Перевірка камери та мікрофона", self.check_camera_mic),
             ("Перевірка заблокованих ресурсів", self.check_blocked_list),
         ]
-
-        if self.role == "admin":
-            actions.append(("Керування брандмауером", self.firewall_rules))
 
         for text, cmd in actions:
             tk.Button(
@@ -316,7 +273,7 @@ class SecurityHubMainApp:
         self.log_area.pack(fill="both", expand=True)
         self.log_area.insert(
             tk.END,
-            f"[INFO] Авторизовано як [{self.role.upper()}]. Захист активний.\n",
+            f"[INFO] Авторизовано як [{self.role.upper()}]. Режим огляду, захист не виконується.\n",
         )
         self.log_area.config(state="disabled")
 
@@ -336,7 +293,7 @@ class SecurityHubMainApp:
             lines = output.strip().split("\n")
             proc_count = len(lines) - 1
             self.log(
-                f"[OK] Процесів у системі проаналізовано: {proc_count}. Підозрілих сигнатур не знайдено."
+                f"[OK] Процесів у системі проаналізовано: {proc_count}. Перевірка на шкідливе ПЗ не виконується."
             )
         except Exception as e:
             self.log(
@@ -357,7 +314,6 @@ class SecurityHubMainApp:
             self.log(
                 f"[OK] Знайдено активних з'єднань (ESTABLISHED): {len(active_conns)}"
             )
-            self.log("[OK] Мережеві порти працюють у штатному режимі.")
         except Exception as e:
             self.log(f"[WARN] Помилка мережевого аудиту: {e}")
 
@@ -393,17 +349,12 @@ class SecurityHubMainApp:
                 cfg = json.load(f)
             blocked = cfg.get("blocked_items", [])
             self.log(
-                f"[BLOCK] Активних заборонених об'єктів у списку: {len(blocked)}"
+                f"[BLOCK] Об'єктів у списку: {len(blocked)}"
             )
             for item in blocked:
-                self.log(f"  • Заблоковано: {item}")
+                self.log(f"  • У списку: {item}")
         except Exception:
             self.log("[BLOCK] Не вдалося зчитати список блокувань.")
-
-    def firewall_rules(self):
-        self.log(
-            "[ADMIN] Брандмауер TAURIVON налаштований на максимальний захист."
-        )
 
     def open_admin_panel(self):
         top = tk.Toplevel(self.root)
@@ -467,7 +418,7 @@ class SecurityHubMainApp:
 
         tk.Label(
             top,
-            text="Заблокувати сайт або додаток (домен/назва):",
+            text="Список небажаних (лише нагадування), сайт або додаток (домен/назва):",
             font=("Segoe UI", 9, "bold"),
             fg="#c9d1d9",
             bg="#0f111a",
@@ -489,7 +440,7 @@ class SecurityHubMainApp:
             messagebox.showinfo(
                 "Успіх", f"'{item}' додано до чорного списку!"
             )
-            self.log(f"[ADMIN] Заблоковано ресурс: {item}")
+            self.log(f"[ADMIN] Додано до списку: {item}")
             top.destroy()
 
         tk.Button(
