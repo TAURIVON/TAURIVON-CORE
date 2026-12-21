@@ -1,0 +1,199 @@
+diff --git a/codeql.yml b/.github/workflows/codeql.yml
+similarity index 98%
+rename from codeql.yml
+rename to .github/workflows/codeql.yml
+index 6b31338..20c41e6 100644
+--- a/codeql.yml
++++ b/.github/workflows/codeql.yml
+@@ -33,4 +33,5 @@ jobs:
+ 
+     - name: Perform CodeQL Analysis
+       uses: github/codeql-action/analyze@v3
++      with:
+         category: "/language:${{ matrix.language }}"
+diff --git a/README.md b/README.md
+index 98568dc..7e96b57 100644
+--- a/README.md
++++ b/README.md
+@@ -14,7 +14,7 @@
+ | `taurivon_calc_v0.1.py` | **TAURIVON Math Engine** — графічний калькулятор дробів, мішаних чисел, відсотків і степенів |
+ | `taurivon_coder_v1.3.py` | **TAURIVON Coder v1.3** — десктопний редактор коду на PySide6 із підсвічуванням синтаксису та вбудованим терміналом |
+ | `taurivon_wset_suite.v4.0.py` | **TAURIVON Security Hub v4.0** — застосунок системного аудиту та батьківського контролю з PIN-авторизацією |
+-| `codeql.yml` | Конфігурація аналізу коду CodeQL |
++| `.github/workflows/codeql.yml` | Конфігурація аналізу коду CodeQL |
+ | `LICENSE` | Текст ліцензії GNU General Public License v3.0 |
+ | `README.md` | Документація проєкту |
+ 
+@@ -84,4 +84,4 @@ python taurivon_wset_suite.v4.0.py
+ 
+ ## Ліцензія
+ 
+-Проєкт поширюється за умовами ліцензії **GNU General Public License v3.0 (GPL-3.0)** — деталі дивіться у файлі [LICENSE](https://www.google.com/search?q=LICENSE).
++Проєкт поширюється за умовами ліцензії **GNU General Public License v3.0 (GPL-3.0)** — деталі дивіться у файлі [LICENSE](LICENSE).
+diff --git a/chatept.v0.3.2.py b/chatept.v0.3.2.py
+index 42e6989..03b6018 100644
+--- a/chatept.v0.3.2.py
++++ b/chatept.v0.3.2.py
+@@ -104,6 +104,8 @@ def safe_calculate(expression):
+             raise ValueError()
+ 
+         result = calculate(tree)
++        if isinstance(result, complex):
++            return None
+         if isinstance(result, float) and result.is_integer():
+             result = int(result)
+         return result
+@@ -221,8 +223,7 @@ class ChatEPT:
+         ):
+             self.memory.last_topic = "creator"
+             return (
+-                "Звісно! Ти — Єгор Дерій, мій творець і розробник! "
+-                "Пам'ятаю це назавжди. ♉"
++                "Перевірити це я не можу, але за моїми даними мене створив Єгор Дерій. ♉"
+             )
+ 
+         name_match = re.fullmatch(
+@@ -312,7 +313,7 @@ class ChatEPT:
+         if has_phrase(clean, ["дякую", "спасибі"]):
+             return "Будь ласка! Завжди радий допомогти в TAURIVON."
+ 
+-        if has_phrase(clean, ["час", "година", "котра година"]):
++        if has_phrase(clean, ["котра година", "котра зараз година", "який зараз час"]):
+             return "Зараз " + dt.datetime.now().strftime("%H:%M:%S")
+ 
+         if has_phrase(clean, ["дата", "число сьогодні", "яке сьогодні число"]):
+@@ -320,7 +321,7 @@ class ChatEPT:
+ 
+         math_text = re.sub(
+             r"^(скільки буде|порахуй|обчисли)\s*", "", text
+-        ).replace(",", ".")
++        ).replace(",", ".").rstrip(" ?!=.")
+         is_date = re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{2,4}", math_text.strip())
+         has_operator = re.search(r"[+\-*/%]", math_text)
+ 
+diff --git a/taurivon_wset_suite.v4.0.py b/taurivon_wset_suite.v4.0.py
+index b9f0a59..e4fd83d 100644
+--- a/taurivon_wset_suite.v4.0.py
++++ b/taurivon_wset_suite.v4.0.py
+@@ -182,46 +182,6 @@ class SecurityHubMainApp:
+ 
+         self.create_widgets()
+ 
+-    def create_widgets(self):
+-        header = tk.Frame(self.root, bg="#0f111a")
+-        header.pack(fill="x", padx=25, pady=20)
+-
+-        tk.Label(
+-            header,
+-            text="TAURIVON SECURITY HUB v4.0",
+-            font=("Consolas", 16, "bold"),
+-            fg="#00e5ff",
+-            bg="#0f111a",
+-        ).pack(side="left")
+-
+-        if self.role == "admin":
+-            tk.Button(
+-                header,
+-                text="⚙️ Адмін-панель & Блокування",
+-                command=self.open_admin_panel,
+-                bg="#21262d",
+-                fg="#00e5ff",
+-                relief="flat",
+-                font=("Segoe UI", 9, "bold"),
+-                padx=10,
+-                pady=4,
+-                cursor="hand2",
+-            ).pack(side="right")
+-        else:
+-            tk.Label(
+-                header,
+-                text=f"Користувач: {self.user_name} (Захищено Адміном)",
+-                font=("Segoe UI", 9),
+-                fg="#f85149",
+-                bg="#0f111a",
+-            ).pack(side="right")
+-
+-        content = tk.Frame(self.root, bg="#0f111a")
+-        content.pack(fill="both", expand=True, padx=25, pady=(0, 25))
+-
+-        left = tk.Frame(content, bg="#0f111a")
+-        left.pack(side="left", fill="y", padx=(0, 15))
+-
+     def create_widgets(self):
+         header = tk.Frame(self.root, bg="#0f111a")
+         header.pack(fill="x", padx=25, pady=20)
+@@ -278,9 +238,6 @@ class SecurityHubMainApp:
+             ("Перевірка заблокованих ресурсів", self.check_blocked_list),
+         ]
+ 
+-        if self.role == "admin":
+-            actions.append(("Керування брандмауером", self.firewall_rules))
+-
+         for text, cmd in actions:
+             tk.Button(
+                 left,
+@@ -316,7 +273,7 @@ class SecurityHubMainApp:
+         self.log_area.pack(fill="both", expand=True)
+         self.log_area.insert(
+             tk.END,
+-            f"[INFO] Авторизовано як [{self.role.upper()}]. Захист активний.\n",
++            f"[INFO] Авторизовано як [{self.role.upper()}]. Режим огляду, захист не виконується.\n",
+         )
+         self.log_area.config(state="disabled")
+ 
+@@ -336,7 +293,7 @@ class SecurityHubMainApp:
+             lines = output.strip().split("\n")
+             proc_count = len(lines) - 1
+             self.log(
+-                f"[OK] Процесів у системі проаналізовано: {proc_count}. Підозрілих сигнатур не знайдено."
++                f"[OK] Процесів у системі проаналізовано: {proc_count}. Перевірка на шкідливе ПЗ не виконується."
+             )
+         except Exception as e:
+             self.log(
+@@ -357,7 +314,6 @@ class SecurityHubMainApp:
+             self.log(
+                 f"[OK] Знайдено активних з'єднань (ESTABLISHED): {len(active_conns)}"
+             )
+-            self.log("[OK] Мережеві порти працюють у штатному режимі.")
+         except Exception as e:
+             self.log(f"[WARN] Помилка мережевого аудиту: {e}")
+ 
+@@ -393,18 +349,13 @@ class SecurityHubMainApp:
+                 cfg = json.load(f)
+             blocked = cfg.get("blocked_items", [])
+             self.log(
+-                f"[BLOCK] Активних заборонених об'єктів у списку: {len(blocked)}"
++                f"[BLOCK] Об'єктів у списку: {len(blocked)}"
+             )
+             for item in blocked:
+-                self.log(f"  • Заблоковано: {item}")
++                self.log(f"  • У списку: {item}")
+         except Exception:
+             self.log("[BLOCK] Не вдалося зчитати список блокувань.")
+ 
+-    def firewall_rules(self):
+-        self.log(
+-            "[ADMIN] Брандмауер TAURIVON налаштований на максимальний захист."
+-        )
+-
+     def open_admin_panel(self):
+         top = tk.Toplevel(self.root)
+         top.title("Панель адміністратора TAURIVON")
+@@ -467,7 +418,7 @@ class SecurityHubMainApp:
+ 
+         tk.Label(
+             top,
+-            text="Заблокувати сайт або додаток (домен/назва):",
++            text="Список небажаних (лише нагадування), сайт або додаток (домен/назва):",
+             font=("Segoe UI", 9, "bold"),
+             fg="#c9d1d9",
+             bg="#0f111a",
+@@ -489,7 +440,7 @@ class SecurityHubMainApp:
+             messagebox.showinfo(
+                 "Успіх", f"'{item}' додано до чорного списку!"
+             )
+-            self.log(f"[ADMIN] Заблоковано ресурс: {item}")
++            self.log(f"[ADMIN] Додано до списку: {item}")
+             top.destroy()
+ 
+         tk.Button(
