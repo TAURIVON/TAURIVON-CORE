@@ -14,7 +14,7 @@
 | `taurivon_calc_v0.1.py` | **TAURIVON Math Engine** — графічний калькулятор дробів, мішаних чисел, відсотків і степенів |
 | `taurivon_coder_v1.3.py` | **TAURIVON Coder v1.3** — десктопний редактор коду на PySide6 із підсвічуванням синтаксису та вбудованим терміналом |
 | `taurivon_wset_suite.v4.0.py` | **TAURIVON Security Hub v4.0** — застосунок системного аудиту та батьківського контролю з PIN-авторизацією |
-| `codeql.yml` | Конфігурація аналізу коду CodeQL |
+| `.github/workflows/codeql.yml` | Конфігурація аналізу коду CodeQL |
 | `LICENSE` | Текст ліцензії GNU General Public License v3.0 |
 | `README.md` | Документація проєкту |
 
@@ -84,4 +84,4 @@ python taurivon_wset_suite.v4.0.py
 
 ## Ліцензія
 
-Проєкт поширюється за умовами ліцензії **GNU General Public License v3.0 (GPL-3.0)** — деталі дивіться у файлі [LICENSE](https://www.google.com/search?q=LICENSE).
+Проєкт поширюється за умовами ліцензії **GNU General Public License v3.0 (GPL-3.0)** — деталі дивіться у файлі [LICENSE](LICENSE).
