@@ -1,87 +1,95 @@
-# TAURIVON-CORE
+TAURIVON CORE
 
-Основний репозиторій екосистеми **TAURIVON Software** — набір локальних десктопних і консольних утиліт на Python (ШІ-асистент, математичний рушій, редактор коду та центр безпеки).
+THE CORE OF TAURIVON TECHNOLOGY
 
-- **Репозиторій:** https://github.com/TAURIVON/TAURIVON-CORE
-- **Мова:** Python
-- **Ліцензія:** GNU General Public License v3.0 (GPL-3.0)
+<p align="center">
+  <strong>TECHNOLOGY OF THE FUTURE</strong>
+</p>
+<p align="center">
+  <a href="https://taurivon.cloud-ip.cc/">OFFICIAL WEBSITE</a> ·
+  <a href="https://github.com/TAURIVON/TAURIVON-CORE">GITHUB REPOSITORY</a>
+</p>
 
-## Структура проєкту
+⸻
 
-| Файл | Призначення |
-| :--- | :--- |
-| `chatept.v0.3.2.py` | **ChatEPT v0.3.2 (Memory Edition)** — локальний CLI-асистент із постійною пам'яттю |
-| `taurivon_calc_v0.1.py` | **TAURIVON Math Engine** — графічний калькулятор дробів, мішаних чисел, відсотків і степенів |
-| `taurivon_coder_v1.3.py` | **TAURIVON Coder v1.3** — десктопний редактор коду на PySide6 із підсвічуванням синтаксису та вбудованим терміналом |
-| `taurivon_wset_suite.v4.0.py` | **TAURIVON Security Hub v4.0** — застосунок системного аудиту та батьківського контролю з PIN-авторизацією |
-| `.github/workflows/codeql.yml` | Конфігурація аналізу коду CodeQL |
-| `LICENSE` | Текст ліцензії GNU General Public License v3.0 |
-| `README.md` | Документація проєкту |
+ABOUT THE PROJECT
 
-## Модулі
+TAURIVON-CORE — основний репозиторій програмних продуктів та інструментів екосистеми TAURIVON.
 
-### 1. ChatEPT (`chatept.v0.3.2.py`)
+Тут розміщуються вихідний код, розробки, оновлення та релізи програмного забезпечення TAURIVON.
 
-Локальний консольний чат-бот зі збереженням історії діалогів та імені користувача у файл `chatept_memory.json` (до 50 останніх записів).
+PROJECTS
 
-- **Можливості:** розпізнавання базових діалогових запитів українською, запам'ятовування імені користувача, безпечне обчислення математичних виразів через `ast` (`safe_calculate`), виведення поточного часу й дати.
-- **Команди:** `/help`, `/history`, `/clear`, `/time`, `/about`, `/exit` (`exit`, `quit`, `вихід`).
+PROJECT	VERSION	DESCRIPTION
+TAURIVON BROWSER	v0.14.0	Браузер із системою плагінів
+CHATEPT	v0.3.2	Експериментальний локальний чат-бот
+SECURITY HUB	v4.0	Навчальна утиліта для огляду системи
+TAURIVON CALC	v0.1	Калькулятор
+TAURIVON CODER	v1.3	Інструмент для роботи з кодом
+TAURIVON TRANSLATOR	v1.2.0	Інструмент перекладу
 
-### 2. TAURIVON Math Engine (`taurivon_calc_v0.1.py`)
+Версії та склад проєктів можуть змінюватися.
 
-Універсальний графічний калькулятор на базі `tkinter` із темною темою.
+TECHNOLOGIES
 
-- **Можливості:** робота зі звичайними та мішаними дробами (`2 1/3`), десятковими числами, відсотками (`25%`), цілими степенями (`^`), неявним множенням (`2(3+4)`) і символами `×`, `·`, `÷`, `−`.
-- **Інтерфейс та точність:** відображає точний дробовий результат і десяткове наближення, містить інтерактивні приклади та історію обчислень (до 30 записів).
-- **Безпека:** обчислення виразів через `ast` і `fractions.Fraction` без використання `eval()`.
+* PYTHON
+* PYSIDE6
+* PYQT / QT
+* HTML
+* CSS
+* JAVASCRIPT
+* SQLITE
+* PYINSTALLER
 
-### 3. TAURIVON Coder (`taurivon_coder_v1.3.py`)
+REPOSITORY CONTENTS
 
-Багатовкладковий десктопний редактор коду на `PySide6` (Qt 6).
+У репозиторії можуть міститися:
 
-- **Підсвічування синтаксису:** Python (`.py`), HTML (`.html`), CSS (`.css`), JavaScript (`.js`), C++ (`.cpp`) і звичайний текст (`.txt`).
-- **Редактор:** нумерація рядків, підсвічування поточного рядка, авто-відступи (`Tab` / `Shift+Tab`), зміна розміру шрифту.
-- **Інструменти:** файловий менеджер (дерево проєкту зі створенням, перейменуванням та видаленням файлів/тек), вбудований термінал із синхронізацією робочої директорії та підтримкою кодувань.
-- **Запуск коду (`F5`):** виконання `.py` (через Python), `.js` (через Node.js) та відкриття `.html` у браузері.
+* SOURCE CODE — вихідний код програм.
+* RELEASES — опубліковані версії.
+* DOCUMENTATION — технічна документація.
+* CONFIGURATION — конфігураційні файли.
+* DEVELOPMENT — матеріали розробки.
 
-### 4. TAURIVON Security Hub (`taurivon_wset_suite.v4.0.py`)
+DOWNLOADS
 
-Графічний застосунок на `tkinter` для базового системного аудиту та розмежування доступу (Windows).
+Завантажуйте доступні версії програм зі сторінки офіційних релізів:
 
-- **Авторизація:** вхід за PIN-кодом (SHA-256 хешування у файлі `taurivon_sec_config.json`), ролі **Admin** та **дитячий профіль**.
-- **Аудит:** евристичний сканер процесів (`tasklist`), аудит мережевих підключень (`netstat -an`), перевірка активних медіадодатків (камера/мікрофон), журнал системного аудиту.
-- **Керування:** адмін-панель для створення дитячих профілів та ведення чорного списку ресурсів.
+https://github.com/TAURIVON/TAURIVON-CORE/releases
 
-## Вимоги та встановлення
+DOCUMENTATION
 
-Рекомендується **Python 3.9+**.
+* OFFICIAL WEBSITE
+* DOCUMENTATION
+* SECURITY & PRIVACY
 
-Модулі `chatept.v0.3.2.py`, `taurivon_calc_v0.1.py` та `taurivon_wset_suite.v4.0.py` використовують лише стандартну бібліотеку Python. Для запуску **TAURIVON Coder** (`taurivon_coder_v1.3.py`) встановіть `PySide6` (та за бажанням `send2trash` для видалення файлів у кошик):
+SECURITY
 
-```bash
-git clone https://github.com/TAURIVON/TAURIVON-CORE.git
-cd TAURIVON-CORE
-pip install PySide6 send2trash
-```
+Безпека є важливою частиною розробки TAURIVON.
 
-> **Примітка:** для запуску JavaScript-файлів із `TAURIVON Coder` потрібен встановлений `Node.js` (`node` у `PATH`). Модуль `TAURIVON Security Hub` орієнтований на Windows (`tasklist`, `netstat`).
+* Завантажуйте програми з офіційних джерел.
+* Перевіряйте файли перед запуском.
+* Не встановлюйте невідомі плагіни.
+* Не публікуйте приватні ключі та паролі.
 
-## Запуск
+LICENSE
 
-```bash
-# ChatEPT
-python chatept.v0.3.2.py
+Основний код репозиторію поширюється відповідно до ліцензії GNU GENERAL PUBLIC LICENSE v3.0 (GPL-3.0), якщо інше не зазначено для окремих компонентів.
 
-# TAURIVON Math Engine
-python taurivon_calc_v0.1.py
+CONTACT
 
-# TAURIVON Coder
-python taurivon_coder_v1.3.py
+📧 taurivon@ukr.net
 
-# TAURIVON Security Hub
-python taurivon_wset_suite.v4.0.py
-```
+🌐 https://taurivon.cloud-ip.cc/
 
-## Ліцензія
+🐙 https://github.com/TAURIVON
 
-Проєкт поширюється за умовами ліцензії **GNU General Public License v3.0 (GPL-3.0)** — деталі дивіться у файлі [LICENSE](LICENSE).
+▶️ https://www.youtube.com/@TAURIVON
+
+⸻
+
+<p align="center">
+  <strong>TAURIVON CORE</strong><br>
+  POWERING THE FUTURE<br><br>
+  © 2026 TAURIVON TEAM
+</p>
